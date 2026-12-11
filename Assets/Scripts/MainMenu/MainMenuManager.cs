@@ -22,15 +22,19 @@ public class MainMenuManager : MonoBehaviour
 
     private SceneLoader loader;
 
+    public float CurrentLoadProgress => loader != null ? loader.LoadProgress : 0f;
+
     private void Start()
     {
         loader = ServiceLocator.Instance.Get<SceneLoader>();
 
-        mainMenuPanel.SetActive(false);
-        storePanel.SetActive(false);
-        creditsPanel.SetActive(false);
-        playPanel.SetActive(false);
-        logsPanel.SetActive(false);
+        if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
+        if (storePanel != null) storePanel.SetActive(false);
+        if (creditsPanel != null) creditsPanel.SetActive(false);
+        if (playPanel != null) playPanel.SetActive(false);
+        if (logsPanel != null) logsPanel.SetActive(false);
+        if (tutorialPanel != null) tutorialPanel.SetActive(false);
+        if (loadingPanel != null) loadingPanel.SetActive(false);
 
         MenuStateMachine.ChangeState(new MainMenuState(this));
     }
@@ -49,12 +53,12 @@ public class MainMenuManager : MonoBehaviour
 
     public void ShowAchivements()
     {
-        GPGSManager.Instance.ShowAchievements();
+        GPGSManager.Instance?.ShowAchievements();
     }
 
     public void ShowLeaderboard()
     {
-        GPGSManager.Instance.ShowAchievements();
+        GPGSManager.Instance?.ShowLeaderboards();
     }
 
     public void LoadLevel(int levelIndex)

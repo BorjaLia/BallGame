@@ -39,6 +39,12 @@ public class PlayerInputHandler : MonoBehaviour
     void Start()
     {
         MoveInput = Vector3.zero;
+#if UNITY_STANDALONE && !UNITY_EDITOR
+        if (currentControlType == ControlType.Gyroscope && UnityEngine.InputSystem.Gyroscope.current == null)
+        {
+            currentControlType = ControlType.Keyboard;
+        }
+#endif
         SetControlType(currentControlType);
     }
 
@@ -231,11 +237,12 @@ public class PlayerInputHandler : MonoBehaviour
                     CheckGyro();
 
 #if UNITY_ANDROID && !UNITY_EDITOR
-
-                    gyroDirDelta = gyroControlReference.action.ReadValue<Vector3>();
-                    gyroDir += new Vector3(gyroDirDelta.y,-gyroDirDelta.x,0.0f) * Time.deltaTime;
-
-                    MoveInput = gyroDir;
+                    if (gyroControlReference != null)
+                    {
+                        gyroDirDelta = gyroControlReference.action.ReadValue<Vector3>();
+                        gyroDir += new Vector3(gyroDirDelta.y, -gyroDirDelta.x, 0.0f) * Time.deltaTime;
+                        MoveInput = gyroDir;
+                    }
 #endif
 
                     debugString += $"Gyro Delta: {gyroDirDelta}\nGyro Total: {gyroDir}\n";
@@ -265,7 +272,7 @@ public class PlayerInputHandler : MonoBehaviour
 
         if (MoveInput != Vector2.zero) debugString += $"Move output: {MoveInput}";
 
-        showText.text = debugString;
+        if (showText != null) showText.text = debugString;
         //Debug.Log(debugString);
     }
 }

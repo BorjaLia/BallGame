@@ -38,6 +38,7 @@ public class PlayerHandler : MonoBehaviour
         defaultForceMult = movementScript.forceMult;
 
         CurrentLives = Mathf.Max(1, stats.maxLives);
+        eventBus?.Publish(new PlayerLivesChangedEvent(CurrentLives));
     }
 
     private void FindScriptReferences()

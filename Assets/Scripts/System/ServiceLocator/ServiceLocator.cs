@@ -72,6 +72,11 @@ public class ServiceLocator : Singleton<ServiceLocator>
         }
     }
 
+    public bool IsRegistered<T>() where T : class
+    {
+        return _services.ContainsKey(typeof(T));
+    }
+
     public T Get<T>() where T : class
     {
         if (_services.TryGetValue(typeof(T), out object value))

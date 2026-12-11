@@ -15,6 +15,14 @@ public class LoadingState : MenuState
         }
     }
 
+    public override void Execute()
+    {
+        if (controller.progressBar != null)
+        {
+            controller.progressBar.value = controller.CurrentLoadProgress;
+        }
+    }
+
     public override void Exit()
     {
         controller.loadingPanel.SetActive(false);
