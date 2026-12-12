@@ -238,12 +238,7 @@ public class LevelManager : MonoBehaviour
 
             if (gameplayUI != null)
             {
-                gameplayUI.ShowLoseScreen(buttonsInteractable: false);
-            }
-            
-            else if (gameplayUI != null)
-            {
-                gameplayUI.SetLoseButtonsInteractable(true);
+                gameplayUI.ShowLoseScreen();
             }
             else
             {

@@ -103,25 +103,20 @@ public class GameplayUIController : MonoBehaviour
         }
     }
 
-    public void ShowLoseScreen(bool buttonsInteractable)
+    public void ShowLoseScreen()
     {
         SetPausePanelVisible(false);
         if (pauseButton != null) pauseButton.gameObject.SetActive(false);
         if (winPanel != null) winPanel.SetActive(false);
 
-        SetLoseButtonsInteractable(buttonsInteractable);
+        if (loseRetryButton != null) loseRetryButton.interactable = true;
+        if (loseMenuButton != null) loseMenuButton.interactable = true;
 
         if (losePanel != null)
         {
             losePanel.SetActive(true);
             losePanel.transform.SetAsLastSibling();
         }
-    }
-
-    public void SetLoseButtonsInteractable(bool interactable)
-    {
-        if (loseRetryButton != null) loseRetryButton.interactable = interactable;
-        if (loseMenuButton != null) loseMenuButton.interactable = interactable;
     }
 
     private void HandleLivesChanged(PlayerLivesChangedEvent e)
