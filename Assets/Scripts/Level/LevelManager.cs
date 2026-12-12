@@ -20,6 +20,7 @@ public class LevelManager : MonoBehaviour
     private Vector3 currentCheckpoint;
     private bool isHandlingDeath = false;
     private bool isLevelEnded = false;
+    private int lastWinCoins = 0;
 
     public bool IsPaused { get; private set; }
 
@@ -132,6 +133,11 @@ public class LevelManager : MonoBehaviour
         loader?.LoadScene(nextLevel);
     }
 
+    public void ShareLevelWin()
+    {
+        FacebookManager.Instance?.ShareLevelCompleted(SceneManager.GetActiveScene().name, lastWinCoins);
+    }
+
     private void InitializeGameplayUI()
     {
         if (gameplayUI == null)
@@ -192,6 +198,8 @@ public class LevelManager : MonoBehaviour
             }
             totalCoins = progressManager.Coins;
         }
+
+        lastWinCoins = totalCoins;
 
         bool hasNextLevel = nextLevel != SceneLoader.SceneNames.MainMenu;
         if (gameplayUI != null)

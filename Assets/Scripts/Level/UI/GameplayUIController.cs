@@ -17,6 +17,7 @@ public class GameplayUIController : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private TMP_Text winCoinsText;
     [SerializeField] private UnityEngine.UI.Button nextLevelButton;
+    [SerializeField] private UnityEngine.UI.Button winShareButton;
     [SerializeField] private UnityEngine.UI.Button winRetryButton;
     [SerializeField] private UnityEngine.UI.Button winMenuButton;
 
@@ -166,6 +167,12 @@ public class GameplayUIController : MonoBehaviour
             nextLevelButton.onClick.AddListener(levelManager.LoadNextLevel);
         }
 
+        if (winShareButton != null)
+        {
+            winShareButton.onClick.RemoveAllListeners();
+            winShareButton.onClick.AddListener(levelManager.ShareLevelWin);
+        }
+
         if (winRetryButton != null)
         {
             winRetryButton.onClick.RemoveAllListeners();
@@ -278,6 +285,12 @@ public class GameplayUIController : MonoBehaviour
         if (winPanel == null)
         {
             winPanel = CreateModalOverlay("WinPanel", targetCanvas.transform, out Transform card);
+            RectTransform cardRt = card.GetComponent<RectTransform>();
+            if (cardRt != null)
+            {
+                cardRt.anchorMin = new Vector2(0.12f, 0.17f);
+                cardRt.anchorMax = new Vector2(0.88f, 0.83f);
+            }
 
             CreateText("Title", card, new Vector2(0.06f, 0.78f), new Vector2(0.94f, 0.93f),
                 "LEVEL COMPLETE!", font, 18f, 32f, FontStyles.Bold, new Color(0.45f, 0.95f, 0.58f, 1f), TextAlignmentOptions.Center);
@@ -290,13 +303,13 @@ public class GameplayUIController : MonoBehaviour
                 typeof(UnityEngine.UI.VerticalLayoutGroup));
             buttonsGroup.transform.SetParent(card, false);
             RectTransform grpRt = buttonsGroup.GetComponent<RectTransform>();
-            grpRt.anchorMin = new Vector2(0.14f, 0.08f);
-            grpRt.anchorMax = new Vector2(0.86f, 0.62f);
+            grpRt.anchorMin = new Vector2(0.14f, 0.07f);
+            grpRt.anchorMax = new Vector2(0.86f, 0.63f);
             grpRt.offsetMin = Vector2.zero;
             grpRt.offsetMax = Vector2.zero;
 
             UnityEngine.UI.VerticalLayoutGroup vlg = buttonsGroup.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();
-            vlg.spacing = 12f;
+            vlg.spacing = 10f;
             vlg.childAlignment = TextAnchor.MiddleCenter;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
@@ -305,6 +318,9 @@ public class GameplayUIController : MonoBehaviour
 
             nextLevelButton = CreateLayoutButton("NextLevelButton", buttonsGroup.transform,
                 "Next Level", font, buttonSprite, new Color(0.22f, 0.64f, 0.36f, 1f), Color.white);
+
+            winShareButton = CreateLayoutButton("ShareFacebookButton", buttonsGroup.transform,
+                "Share on Facebook", font, buttonSprite, new Color(0.09f, 0.47f, 0.95f, 1f), Color.white);
 
             winRetryButton = CreateLayoutButton("RetryButton", buttonsGroup.transform,
                 "Retry", font, buttonSprite, new Color(0.26f, 0.48f, 0.74f, 1f), Color.white);
@@ -432,8 +448,8 @@ public class GameplayUIController : MonoBehaviour
     {
         UnityEngine.UI.Button btn = CreateButton(name, parent, Vector2.zero, Vector2.one, label, font, sprite, bgColor, textColor);
         UnityEngine.UI.LayoutElement le = btn.gameObject.AddComponent<UnityEngine.UI.LayoutElement>();
-        le.minHeight = 44f;
-        le.preferredHeight = 56f;
+        le.minHeight = 40f;
+        le.preferredHeight = 52f;
         return btn;
     }
 }
