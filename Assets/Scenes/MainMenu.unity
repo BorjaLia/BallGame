@@ -862,6 +862,9 @@ MonoBehaviour:
   tutorialPanel: {fileID: 1534445309}
   loadingPanel: {fileID: 1362746841}
   progressBar: {fileID: 1078296741}
+  facebookUserText: {fileID: 0}
+  facebookLoginButton: {fileID: 0}
+  facebookLogoutButton: {fileID: 0}
 --- !u!4 &92950066
 Transform:
   m_ObjectHideFlags: 0

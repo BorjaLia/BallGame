@@ -8,7 +8,7 @@ using UnityEngine;
 public class FacebookManager : MonoBehaviour
 {
     private const string CachedUserNameKey = "FB_CachedUserName";
-    private const string DefaultShareUrl = "https://developers.facebook.com/";
+    private const string DefaultShareUrl = "https://play.google.com/store/apps/details?id=com.borja_liad.ballgame";
 
     [SerializeField] private string shareUrl = DefaultShareUrl;
 
