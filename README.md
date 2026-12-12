@@ -23,11 +23,3 @@ Agrupo el patron observer aqui tambien ya que de manera interna ek eventBus func
 # Data Drivemn / Flyweight
 
 Los scriptable objects permiten cargar ciertos tipos de objetos deuna sola manera, sin tener que añadirlos a codigo. Un ejemplo en el juego son las mejoras de la tienda. Son un scriptable object base que define los atributos de la mejora, y esta parte es la que se integra a la tienda. Luego se crean las mejoras a partir de esta base. Permite añadir objetos de una manera estandarizada y sin tener que escribir codigo.
-
-# Startegy
-
-El PlayerMovementHandler cambia entre tres modos de input exclusivos, y expone solo una variable a partir de el utilizado. Est me permite tener la opcion de varios metodos de entrada a la vez pero siempre conectarme a la misma salida de datos.
-
-# Memento
-
-Al momento de construir los cuartos con los scriptable objects, se les pueden realizar modificaciones y guardar nuevamente en el scriptable object. Esto es a traves del patron memento, haciendo una copia total del estado que se quiere guardar.
