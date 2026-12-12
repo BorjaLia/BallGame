@@ -98,7 +98,7 @@ public class FacebookManager : MonoBehaviour
         }
     }
 
-    public void LogIn()
+    public void LogIn(Action onLoginSuccess = null)
     {
         if (!FB.IsInitialized)
         {
@@ -110,13 +110,16 @@ public class FacebookManager : MonoBehaviour
         {
             FetchUserProfile();
             OnAuthStateChanged?.Invoke();
+            onLoginSuccess?.Invoke();
             return;
         }
 
-        FB.LogInWithReadPermissions(new List<string> { "public_profile" }, OnLoginComplete);
+        FB.LogInWithReadPermissions(
+            new List<string> { "public_profile" },
+            result => OnLoginComplete(result, onLoginSuccess));
     }
 
-    private void OnLoginComplete(ILoginResult result)
+    private void OnLoginComplete(ILoginResult result, Action onLoginSuccess)
     {
         if (result == null) return;
 
@@ -142,6 +145,17 @@ public class FacebookManager : MonoBehaviour
 
         OnAuthStateChanged?.Invoke();
         FetchUserProfile();
+
+        if (onLoginSuccess != null)
+        {
+            StartCoroutine(InvokeNextFrameRoutine(onLoginSuccess));
+        }
+    }
+
+    private IEnumerator InvokeNextFrameRoutine(Action callback)
+    {
+        yield return null;
+        callback?.Invoke();
     }
 
     private void FetchUserProfile()
@@ -208,6 +222,20 @@ public class FacebookManager : MonoBehaviour
                 return;
             }
         }
+
+        if (!FB.IsLoggedIn)
+        {
+            Debug.Log("[FacebookManager] User not logged in. Prompting Facebook login before sharing.");
+            LogIn(() => ExecuteShare(levelName, totalCoins));
+            return;
+        }
+
+        ExecuteShare(levelName, totalCoins);
+    }
+
+    private void ExecuteShare(string levelName, int totalCoins)
+    {
+        if (!FB.IsInitialized || !FB.IsLoggedIn) return;
 
         string url = string.IsNullOrWhiteSpace(shareUrl) ? DefaultShareUrl : shareUrl;
         string title = $"Level Complete: {levelName}!";

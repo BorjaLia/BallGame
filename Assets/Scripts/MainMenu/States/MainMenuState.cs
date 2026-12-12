@@ -8,10 +8,12 @@ public class MainMenuState : MenuState
     {
         Debug.Log("Entering Main Menu");
         controller.mainMenuPanel.SetActive(true);
+        if (controller.coinPanel != null) controller.coinPanel.SetActive(false);
     }
 
     public override void Exit()
     {
         controller.mainMenuPanel.SetActive(false);
+        if (controller.coinPanel != null) controller.coinPanel.SetActive(true);
     }
 }

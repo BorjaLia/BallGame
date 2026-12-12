@@ -16,6 +16,7 @@ public class MainMenuManager : MonoBehaviour
     public GameObject playPanel;
     public GameObject logsPanel;
     public GameObject tutorialPanel;
+    public GameObject coinPanel;
 
     [Header("Loading Screen")]
     public GameObject loadingPanel;
@@ -42,6 +43,15 @@ public class MainMenuManager : MonoBehaviour
         if (logsPanel != null) logsPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
         if (loadingPanel != null) loadingPanel.SetActive(false);
+
+        if (coinPanel == null)
+        {
+            Transform coinTransform = (mainMenuPanel != null && mainMenuPanel.transform.parent != null)
+                ? mainMenuPanel.transform.parent.Find("CoinCanvas")
+                : null;
+
+            coinPanel = coinTransform != null ? coinTransform.gameObject : GameObject.Find("CoinCanvas");
+        }
 
         SetupFacebookUI();
         MenuStateMachine.ChangeState(new MainMenuState(this));
