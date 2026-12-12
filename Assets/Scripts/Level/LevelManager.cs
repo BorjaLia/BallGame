@@ -240,22 +240,7 @@ public class LevelManager : MonoBehaviour
             {
                 gameplayUI.ShowLoseScreen(buttonsInteractable: false);
             }
-
-            if (ServiceLocator.Instance.IsRegistered<AdManager>())
-            {
-                AdManager adManager = ServiceLocator.Instance.Get<AdManager>();
-                adManager.ShowMandatoryInterstitial(() =>
-                {
-                    if (gameplayUI != null)
-                    {
-                        gameplayUI.SetLoseButtonsInteractable(true);
-                    }
-                    else
-                    {
-                        loader?.LoadScene(SceneLoader.SceneNames.MainMenu);
-                    }
-                });
-            }
+            
             else if (gameplayUI != null)
             {
                 gameplayUI.SetLoseButtonsInteractable(true);

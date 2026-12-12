@@ -19,7 +19,6 @@ public static class Bootstrapper
         sl.RegisterAsMonobehaviour<LoggerTest>();
         sl.RegisterAsMonobehaviour<EventBus>();
         sl.RegisterAsMonobehaviour<SceneLoader>();
-        sl.RegisterAsMonobehaviour<AdManager>();
         sl.RegisterAsMonobehaviour<CloudSaveManager>();
     }
 }
